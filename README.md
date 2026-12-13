@@ -2,20 +2,19 @@
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzhengzangw%2Fnextjs-portfolio-blog-research)
 
-[![Demo Screenshot](.github/asset/sceenshot.png)](https://www.zangwei.dev/)
+[![Demo Screenshot](.github/asset/screenshot.png)](https://nextjs-portfolio-blog-research.vercel.app/)
 
-[Documentation →](https://www.zangwei.dev/open-source/nextjs-portfolio-blog-research/docs)
+[Documentation →](https://nextjs-portfolio-blog-research-docs.vercel.app/open-source/nextjs-portfolio-blog-research/docs)
 
 ## Demo
 
 - This repo on Vercel: [https://nextjs-portfolio-blog-research.vercel.app/](https://nextjs-portfolio-blog-research.vercel.app/)
-- My portfolio: [zangwei.dev](https://www.zangwei.dev/)
 
 ## Features
 
 A modern portfolio website with an integrated blog, supporting seamless AI-assisted coding for easy and highly flexible customization.
 
-- ⚙️ **Quick setup:** Get started in minutes by editing the [single config file](/src/data.tsx).
+- ⚙️ **Quick setup:** Get started in minutes by editing the [profile links](/src/data.tsx).
 - 📰 **Rich portfolio:** Showcase news, projects, experiences, and more.
 - 📝 **Blog support:** Write effortlessly with Markdown in the [content/](./content) directory.
 - 🌍 **Internationalization:** Out-of-the-box I18n for English & Chinese, easily extendable to other languages.
@@ -23,7 +22,7 @@ A modern portfolio website with an integrated blog, supporting seamless AI-assis
 - 🧭 **Intuitive navigation:** Clean navbar, stylish footer, and simple language switching.
 - 🌐 **Social integration:** Plenty of modern social media icons to connect everywhere.
 - 🤖 **AI-assisted coding:** Seamless with [Cursor](https://www.cursor.com/) and [Cursor Rules](./.cursor).
-- 📚 **Detailed docs:** Start fast & customize deep with [full documentation](https://docs-nextjs-portfolio-blog-research.zangwei.dev/).
+- 📚 **Detailed docs:** Start fast & customize deep with [full documentation](https://nextjs-portfolio-blog-research-docs.vercel.app/open-source/nextjs-portfolio-blog-research/docs).
 
 **Built with cutting-edge tech:**
 
@@ -66,11 +65,11 @@ Visit [`http://localhost:3000`](http://localhost:3000) to view your site.
 
 ### 3. Customize your portfolio
 
-- Edit your main info in [`/src/data/site.tsx`](/src/data/site.tsx)
+- Edit your main info in [`/src/data/site.ts`](/src/data/site.ts)
 - Edit all interface text & profile sections in [`/src/i18n/messages`](/src/i18n/messages)
 - Add blog posts in [`content/blog`](./content/blog) as Markdown or MDX files
 
-The repo includes example portfolio data and blog posts so you'll see real content right away.
+The repo includes example portfolio data and blog posts so you'll see fictional content right away.
 
 ---
 
@@ -82,4 +81,4 @@ Your portfolio will be live in minutes! No config needed. Vercel’s generous fr
 
 ---
 
-Find more details and advanced guides in the [Documentation](https://www.zangwei.dev/open-source/nextjs-portfolio-blog-research/docs).
+Find more details and advanced guides in the [Documentation](https://nextjs-portfolio-blog-research-docs.vercel.app/open-source/nextjs-portfolio-blog-research/docs).

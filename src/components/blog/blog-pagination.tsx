@@ -27,14 +27,14 @@ export async function BlogPagination({
   const hasNext = currentPage < totalPages;
 
   const navClass =
-    "border-border bg-card text-foreground hover:bg-secondary focus-visible:ring-ring inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none";
+    "border-border bg-card text-foreground hover:bg-secondary focus-visible:ring-ring inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border px-2 py-1.5 sm:px-3.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none";
   const disabledClass =
-    "border-border bg-card text-muted-foreground/50 inline-flex cursor-not-allowed items-center gap-1 rounded-full border px-3.5 py-1.5 text-sm font-medium opacity-60";
+    "border-border bg-card text-muted-foreground inline-flex min-h-11 shrink-0 cursor-not-allowed items-center gap-1 rounded-full border px-2 py-1.5 sm:px-3.5 text-sm font-medium";
 
   return (
     <nav
-      className="mt-10 flex items-center justify-between gap-4"
-      aria-label="Blog pagination"
+      className="mt-10 flex items-center justify-between gap-2 sm:gap-4"
+      aria-label={t("blog.pagination.label")}
     >
       {hasPrev ? (
         <Link
@@ -54,7 +54,7 @@ export async function BlogPagination({
       )}
 
       <span
-        className="text-muted-foreground text-xs sm:text-sm"
+        className="text-muted-foreground text-center text-xs sm:text-sm"
         aria-current="page"
       >
         {t("blog.pagination.pageInfo", {

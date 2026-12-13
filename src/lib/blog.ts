@@ -1,8 +1,6 @@
 import fs from "fs";
 import matter from "gray-matter";
 import path from "path";
-
-import { siteConfig } from "@/data/site";
 import rehypeKatex from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeRaw from "rehype-raw";
@@ -14,6 +12,8 @@ import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+
+import { siteConfig } from "@/data/site";
 
 const MATH_UNICODE_REPLACEMENTS: Array<[RegExp, string]> = [[/𝜇/gu, "\\mu"]];
 const BLOG_HTML_SANITIZE_SCHEMA = {

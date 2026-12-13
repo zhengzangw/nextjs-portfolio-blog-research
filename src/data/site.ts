@@ -6,8 +6,8 @@
 export const BLUR_FADE_DELAY = 0.05;
 
 export const siteConfig = {
-  url: "https://www.zangwei.dev", // Use 'www' for vercel recommendation
-  lastUpdated: "2025.12",
+  url: "https://nextjs-portfolio-blog-research.vercel.app", // Use 'www' for vercel recommendation
+  lastUpdated: "2026.10",
   avatarUrl: "/me.png",
   blog: {
     /* Number of posts per page on the blog list */
