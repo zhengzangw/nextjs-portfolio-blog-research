@@ -25,14 +25,12 @@ export function LanguageToggle({ disabled = false }: LanguageToggleProps) {
     }
     e.preventDefault();
 
-    // Save current scroll position before switching language
     if (typeof window !== "undefined") {
       const scrollPosition = window.scrollY || window.pageYOffset;
       const scrollKey = `scroll-${pathname}`;
       sessionStorage.setItem(scrollKey, scrollPosition.toString());
     }
 
-    // Switch to the other locale while preserving the path
     const targetLocale = isChinese ? "en" : "zh";
     router.replace(pathname, { locale: targetLocale });
   };
@@ -46,9 +44,14 @@ export function LanguageToggle({ disabled = false }: LanguageToggleProps) {
       variant="ghost"
       type="button"
       size="icon"
-      className={cn("px-2", disabled && "cursor-not-allowed opacity-50")}
+      className={cn(
+        "size-11 min-h-11 min-w-11 px-2 transition-opacity duration-200 hover:bg-transparent hover:opacity-70 md:size-12",
+        disabled && "cursor-not-allowed opacity-50",
+      )}
       onClick={handleLanguageToggle}
-      aria-label="Toggle language"
+      aria-label={
+        displayText + (isChinese ? " · 切换到英文" : " · Switch to Chinese")
+      }
       disabled={disabled}
     >
       <span className="text-sm font-medium">{displayText}</span>

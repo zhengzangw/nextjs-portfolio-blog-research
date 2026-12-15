@@ -10,7 +10,7 @@ interface BlogPaginationProps {
   locale: string;
 }
 
-/* Returns the canonical href for a given blog list page (1 → /blog) */
+/* Returns the canonical href for a given blog list page (1 → /blog). */
 function getPageHref(page: number): string {
   return page <= 1 ? "/blog" : `/blog/page/${page}`;
 }
@@ -39,7 +39,7 @@ export async function BlogPagination({
       {hasPrev ? (
         <Link
           href={getPageHref(currentPage - 1)}
-          locale={locale}
+          prefetch={false}
           aria-label={t("blog.pagination.previousLabel")}
           className={cn(navClass)}
         >
@@ -66,7 +66,7 @@ export async function BlogPagination({
       {hasNext ? (
         <Link
           href={getPageHref(currentPage + 1)}
-          locale={locale}
+          prefetch={false}
           aria-label={t("blog.pagination.nextLabel")}
           className={cn(navClass)}
         >

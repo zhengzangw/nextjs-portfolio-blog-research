@@ -23,7 +23,7 @@ type MetadataProps = {
 function parsePage(value: string): number | null {
   if (!/^\d+$/.test(value)) return null;
   const parsed = Number.parseInt(value, 10);
-  /* Page 1 lives at /blog – avoid duplicate URLs by 404'ing /blog/page/1 */
+  /* Page 1 lives at /blog – avoid duplicate URLs by 404'ing /blog/page/1. */
   return parsed >= 2 ? parsed : null;
 }
 
@@ -58,12 +58,19 @@ export async function generateMetadata({
     });
   }
 
+  const { posts, totalPages } = await getPaginatedBlogPosts(locale, pageNumber);
+  const pageInfo = t("blog.pagination.pageInfo", {
+    current: pageNumber,
+    total: totalPages,
+  });
   return constructMetadata({
-    title: `${t("blog.title")} – ${t("blog.pagination.pageInfo", {
-      current: pageNumber,
-      total: pageNumber,
-    })}`,
-    description: t("blogTagline"),
+    title: t("blog.title") + " – " + pageInfo,
+    description: [
+      pageInfo,
+      ...posts.slice(0, 3).map((post) => post.metadata.title),
+    ]
+      .join(" · ")
+      .slice(0, 165),
     path: `/blog/page/${pageNumber}`,
     locale,
   });

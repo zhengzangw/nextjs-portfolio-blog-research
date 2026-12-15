@@ -125,10 +125,7 @@ export async function GET(request: NextRequest) {
   try {
     // Check environment variables
     if (!propertyId || !clientEmail || !privateKey) {
-      return NextResponse.json(
-        { error: "Missing GA4 credentials" },
-        { status: 500 },
-      );
+      return new NextResponse(null, { status: 204 });
     }
 
     // Get parameters from query string
@@ -171,12 +168,11 @@ export async function GET(request: NextRequest) {
       },
       { headers },
     );
-  } catch (err: unknown) {
-    console.error("GA4 API Error:", err);
+  } catch {
+    console.error("GA4 API Error");
     return NextResponse.json(
       {
         error: "Failed to fetch GA4 data",
-        detail: String(err),
       },
       { status: 500 },
     );
@@ -187,12 +183,11 @@ export async function GET(request: NextRequest) {
 // Usage: POST /api/analytics with optional body { "secret": "your-secret" }
 export async function POST(request: NextRequest) {
   try {
-    // Optional: Add a secret for security in production
+    // Disable manual refresh until a secret is configured.
     const body = await request.json().catch(() => ({}));
     const revalidateSecret = process.env.REVALIDATE_SECRET;
 
-    // If a secret is configured, verify it
-    if (revalidateSecret && body.secret !== revalidateSecret) {
+    if (!revalidateSecret || body?.secret !== revalidateSecret) {
       return NextResponse.json(
         { error: "Invalid revalidation secret" },
         { status: 401 },
@@ -207,12 +202,11 @@ export async function POST(request: NextRequest) {
       timestamp: new Date().toISOString(),
       message: "Analytics cache has been revalidated",
     });
-  } catch (err: unknown) {
-    console.error("Revalidation Error:", err);
+  } catch {
+    console.error("Revalidation Error");
     return NextResponse.json(
       {
         error: "Failed to revalidate cache",
-        detail: String(err),
       },
       { status: 500 },
     );

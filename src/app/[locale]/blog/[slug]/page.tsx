@@ -63,14 +63,17 @@ export default async function Blog(props: {
             <p>{formatDate(post.metadata.date, locale)}</p>
             <span className="mx-1">·</span>
             <p>{t("blog.readingTime", { minutes: readingTime })}</p>
-            <span className="mx-1">·</span>
-            <ViewCount
-              path={
-                locale === DEFAULT_LOCALE
-                  ? `/blog/${params.slug}`
-                  : `/${locale}/blog/${params.slug}`
-              }
-            />
+            {process.env.GA4_PROPERTY_ID &&
+              process.env.GA4_CLIENT_EMAIL &&
+              process.env.GA4_PRIVATE_KEY && (
+                <ViewCount
+                  path={
+                    locale === DEFAULT_LOCALE
+                      ? `/blog/${params.slug}`
+                      : `/${locale}/blog/${params.slug}`
+                  }
+                />
+              )}
           </div>
         </Suspense>
       </div>

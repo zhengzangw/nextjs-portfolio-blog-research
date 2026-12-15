@@ -63,6 +63,7 @@
     "authorLabel": "作者",
     "readingTime": "{minutes} 分钟阅读",
     "toc": {
+      "backToTop": "回到顶部",
       "title": "目录",
       "toggle": "切换目录",
       "close": "关闭目录",

@@ -63,6 +63,7 @@
     "authorLabel": "by",
     "readingTime": "{minutes} min read",
     "toc": {
+      "backToTop": "Back to top",
       "title": "Table of Contents",
       "toggle": "Toggle table of contents",
       "close": "Close table of contents",

@@ -8,6 +8,7 @@ import { LOCALES, routing } from "@/i18n/routing";
 import { getAvailableLocales, getPost } from "@/lib/blog";
 import { generateBlogPostingJsonLd } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
+import { extractTOCItems } from "@/lib/toc";
 import { jsonldScript } from "@/lib/utils";
 
 export async function generateMetadata(props: {
@@ -18,7 +19,10 @@ export async function generateMetadata(props: {
 }): Promise<Metadata | undefined> {
   const params = await props.params;
   const locale = (params.locale || routing.defaultLocale) as Locale;
-  const post = await getPost(params.slug, locale);
+  const [post, availableLocales] = await Promise.all([
+    getPost(params.slug, locale),
+    getAvailableLocales(params.slug, LOCALES),
+  ]);
 
   if (!post) {
     return undefined;
@@ -27,7 +31,6 @@ export async function generateMetadata(props: {
   const { title, date: publishedTime, summary: description } = post.metadata;
 
   const blogPath = `/blog/${post.slug}`;
-  const availableLocales = await getAvailableLocales(params.slug, LOCALES);
 
   const baseMetadata = await constructMetadata({
     title,
@@ -62,6 +65,7 @@ export default async function BlogLayout(props: {
     notFound();
   }
 
+  const tocItems = extractTOCItems(post.source);
   const blogPostingJsonLd = await generateBlogPostingJsonLd(post);
 
   return (
@@ -73,11 +77,11 @@ export default async function BlogLayout(props: {
 
       {/* Desktop Table of Contents - Fixed on the left side */}
       <div className="fixed top-32 left-6 z-10 hidden xl:block">
-        <TableOfContents content={post.source} />
+        <TableOfContents tocItems={tocItems} />
       </div>
 
       {/* Mobile Table of Contents */}
-      <MobileTOC content={post.source} />
+      <MobileTOC tocItems={tocItems} />
 
       {props.children}
     </main>

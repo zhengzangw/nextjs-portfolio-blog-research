@@ -85,18 +85,19 @@ export function ViewCount({ path }: ViewCountProps) {
         const response = await fetch(
           `/api/analytics?path=${encodeURIComponent(path)}`,
         );
-        if (response.ok) {
+        if (response.status === 200) {
           const data = await response.json();
-          const viewCount = data.views || 0;
+          const viewCount = data.views;
+          if (!Number.isFinite(viewCount)) return;
           setViews(viewCount);
           // Cache the result
           setCachedViews(path, viewCount);
         } else {
-          setViews(0);
+          setViews(null);
         }
       } catch (error) {
         console.error("Failed to fetch view count:", error);
-        setViews(0);
+        setViews(null);
       } finally {
         setIsLoading(false);
       }
@@ -105,13 +106,18 @@ export function ViewCount({ path }: ViewCountProps) {
     fetchViews();
   }, [path]);
 
-  // Show placeholder during loading to prevent layout shift
-  const displayViews = isLoading ? "..." : views?.toLocaleString() || "0";
+  if (!isLoading && views === null) return null;
+  const displayViews = isLoading ? "..." : views?.toLocaleString();
 
   return (
-    <span className="inline-flex items-center gap-1 text-sm text-neutral-600 dark:text-neutral-400">
-      <Icons.eye className="h-4 w-4" />
-      <span>{displayViews}</span>
-    </span>
+    <>
+      <span aria-hidden="true" className="mx-1">
+        ·
+      </span>
+      <span className="inline-flex items-center gap-1 text-sm text-neutral-600 dark:text-neutral-400">
+        <Icons.eye className="h-4 w-4" />
+        <span>{displayViews}</span>
+      </span>
+    </>
   );
 }
